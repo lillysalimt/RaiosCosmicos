@@ -7,7 +7,7 @@ MyRunAction::MyRunAction()
     auto analysisManager = G4AnalysisManager::Instance();
     analysisManager->SetDefaultFileType("csv");
     // Histograma ID = 0, 100 canais, de 5keV a 2.005*MeV
-    analysisManager->CreateH1("PHS", "Espectro no CsI", 10, 5*keV, 2.005*MeV);
+    analysisManager->CreateH1("PHS", "Espectro no CsI", 25, 5*keV, 5.005*MeV);
 }
 
 MyRunAction::~MyRunAction() {}
@@ -15,7 +15,7 @@ MyRunAction::~MyRunAction() {}
 void MyRunAction::BeginOfRunAction(const G4Run*)
 {
     auto analysisManager = G4AnalysisManager::Instance();
-    analysisManager->OpenFile("carvao_cc_decaida.csv"); // Força a extensão .csv
+    analysisManager->OpenFile("minerio_02_todas_25perc.csv"); // Força a extensão .csv
 }
 
 void MyRunAction::EndOfRunAction(const G4Run*)
